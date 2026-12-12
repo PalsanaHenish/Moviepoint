@@ -1,0 +1,471 @@
+/* --- Global Theme Variables & Reset --- */
+:root {
+  --theme-red: #ff0554;
+  --theme-gradient: linear-gradient(135deg, #ff0554 0%, #ff523b 100%);
+  --bg-dark: #0d0e12;
+  --bg-card: #16181f;
+  --bg-glass: rgba(13, 14, 18, 0.85);
+}
+
+.collapsing {
+  transition: height 0.8s ease !important;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-dark);
+  color: #e2e8f0;
+}
+
+.bg-dark-custom {
+  background-color: var(--bg-dark);
+}
+
+.bg-card {
+  background-color: var(--bg-card);
+}
+
+.bg-black-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(12px);
+}
+
+/* --- Theme Text & Buttons --- */
+.text-theme {
+  color: var(--theme-red) !important;
+}
+
+.hover-theme:hover {
+  color: var(--theme-red) !important;
+  transition: color 0.2s ease;
+}
+
+.hover-light:hover {
+  color: #ffffff !important;
+  transition: color 0.2s ease;
+}
+
+.btn-theme {
+  background: var(--theme-gradient);
+  color: #ffffff;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-theme:hover {
+  opacity: 0.9;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.shadow-glow {
+  box-shadow: 0 4px 20px rgba(255, 5, 84, 0.35);
+}
+
+/* --- Navbar & Search Bar --- */
+.logo-text {
+  letter-spacing: -0.5px;
+}
+
+.search-box {
+  background-color: #1a1c23;
+  border: 1px solid #2d313e;
+  border-radius: 50rem;
+  overflow: hidden;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--theme-red);
+  box-shadow: 0 0 12px rgba(255, 5, 84, 0.25);
+}
+
+.rounded-pill-start {
+  border-top-left-radius: 50rem !important;
+  border-bottom-left-radius: 50rem !important;
+}
+
+.rounded-pill-end {
+  border-top-right-radius: 50rem !important;
+  border-bottom-right-radius: 50rem !important;
+}
+
+.custom-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+  opacity: 1;
+}
+
+.custom-search-input:focus::placeholder {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* --- Offcanvas Side Navigation --- */
+.sidebar-nav .nav-link {
+  color: #94a3b8;
+  padding: 0.85rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+  color: #ffffff;
+  background-color: rgba(255, 5, 84, 0.08);
+  border-left-color: var(--theme-red);
+}
+
+/* --- Hero Banner Section --- */
+.hero-section {
+  height: 60vh;
+  min-height: 400px;
+  max-height: 480px;
+}
+
+.carousel-item,
+.hero-bg-wrapper {
+  height: 100%;
+}
+
+.hero-img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: brightness(0.65);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #0d0e12 15%,
+    rgba(13, 14, 18, 0.7) 60%,
+    rgba(13, 14, 18, 0.1) 100%
+  );
+}
+
+.carousel-indicators [data-bs-target] {
+  background-color: var(--theme-red);
+  opacity: 0.5;
+}
+
+.carousel-indicators .active {
+  opacity: 1;
+}
+
+#heroCarousel .carousel-control-prev,
+#heroCarousel .carousel-control-next {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#heroCarousel:hover .carousel-control-prev,
+#heroCarousel:hover .carousel-control-next {
+  opacity: 0.5;
+}
+
+#heroCarousel .carousel-control-prev:hover,
+#heroCarousel .carousel-control-next:hover {
+  opacity: 0.9;
+}
+
+/* --- Shift Hero Carousel Arrows to the Edges --- */
+#heroCarousel .carousel-control-prev {
+  width: 8%;
+  justify-content: flex-start;
+  padding-left: 2rem;
+}
+
+#heroCarousel .carousel-control-next {
+  width: 8%;
+  justify-content: flex-end;
+  padding-right: 2rem;
+}
+
+/* --- 3D Poster inside Carousel --- */
+.carousel-poster-3d {
+  max-height: 320px;
+  transform: perspective(500px) rotateY(-15deg);
+}
+
+/* --- Horizontal Scrolling Categories --- */
+.scroll-row {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 1.25rem;
+  padding-bottom: 1rem;
+  padding-top: 0.5rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+.movie-card-scroll {
+  flex: 0 0 auto;
+  width: 220px;
+}
+
+/* --- Movie Cards & Hover Overlay --- */
+.movie-card {
+  border: 1px solid #232631;
+  transition:
+    transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-8px);
+  border-color: #383d4f;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+}
+
+.card-img-wrapper {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+}
+
+.card-img-top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.movie-card:hover .card-img-top {
+  transform: scale(1.06);
+}
+
+.card-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 14, 18, 0.7);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.movie-card:hover .card-hover-overlay {
+  opacity: 1;
+}
+
+.play-btn {
+  width: 52px;
+  height: 52px;
+  background: var(--theme-gradient);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.2rem;
+  box-shadow: 0 0 15px rgba(255, 5, 84, 0.5);
+  transition: transform 0.2s ease;
+}
+
+.play-btn:hover {
+  transform: scale(1.15);
+  color: white;
+}
+
+/* --- Footer Social Media Buttons --- */
+.social-icon-btn {
+  width: 38px;
+  height: 38px;
+  background-color: #1a1c23;
+  color: #94a3b8;
+  border: 1px solid #2d313e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-icon-btn:hover {
+  background-color: var(--theme-red);
+  color: #ffffff;
+  border-color: var(--theme-red);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(255, 5, 84, 0.35);
+}
+
+/* --- Movie Details Page Specifics --- */
+.movie-details-hero {
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #232631;
+}
+
+.backdrop-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center 20%;
+  filter: brightness(0.4);
+  z-index: 0;
+}
+
+/* Dynamic Hero Backgrounds replacing inline styling */
+
+.backdrop-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg-dark) 0%, transparent 100%);
+  z-index: 0;
+}
+
+.z-index-1 {
+  z-index: 1;
+}
+
+.cast-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #2d313e;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.cast-img:hover {
+  transform: scale(1.1);
+  border-color: var(--theme-red);
+}
+
+.cast-role {
+  font-size: 0.75rem;
+}
+
+/* --- Custom Pagination --- */
+.custom-pagination .page-link {
+  background-color: #1a1c23;
+  border-color: #2d313e;
+  color: #94a3b8;
+  transition: all 0.3s ease;
+}
+
+.custom-pagination .page-link:hover {
+  background-color: var(--theme-red);
+  border-color: var(--theme-red);
+  color: #ffffff;
+}
+
+.custom-pagination .page-item.active .page-link {
+  background-color: var(--theme-red);
+  border-color: var(--theme-red);
+  color: #ffffff;
+}
+
+.custom-pagination .page-item.disabled .page-link {
+  background-color: #16181f;
+  border-color: #2d313e;
+  color: #64748b;
+}
+
+/* ==================== PRELOADER ==================== */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-dark);
+  z-index: 9999; /* Keeps it on top of everything */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+}
+
+/* class added by JavaScript to fade it out */
+#preloader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Spinning Animation */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 5, 84, 0.2); /* Faded red border */
+  border-top: 4px solid var(--theme-red); /* Solid red top */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+.preloader-text {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== MODAL & FORMS ==================== */
+.custom-input {
+  background-color: #1a1c23;
+  border: 1px solid #2d313e;
+  color: #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.custom-input:focus {
+  background-color: #1a1c23;
+  border-color: var(--theme-red);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 5, 84, 0.2) !important;
+}
+
+.custom-input::placeholder {
+  color: #64748b;
+}
+
+/* Custom Checkbox Styling */
+.custom-checkbox {
+  background-color: #1a1c23;
+  border-color: #2d313e;
+}
+
+.custom-checkbox:checked {
+  background-color: var(--theme-red);
+  border-color: var(--theme-red);
+}
+
+.custom-checkbox:focus {
+  border-color: var(--theme-red);
+  box-shadow: 0 0 12px rgba(255, 5, 84, 0.2) !important;
+}
+
+/* Makes the dark overlay behind the popup slightly darker */
+.modal-backdrop.show {
+  opacity: 0.85;
+}
